@@ -19,10 +19,28 @@ toggle.addEventListener('click', () => {
 });
 
 // Formulaire (simulation – remplace par Formspree/Netlify/etc plus tard)
-document.getElementById('contact-form').addEventListener('submit', e => {
-  e.preventDefault();
-  alert("Merci ! Je te réponds dès que possible 🚀");
-  e.target.reset();
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  // e.preventDefault();  ← commente ou supprime ça
+
+  const form = e.target;
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      alert("Message envoyé avec succès ! Merci 😊");
+      form.reset();
+    } else {
+      alert("Erreur lors de l'envoi. Vérifie ta connexion ou réessaie.");
+    }
+  } catch (error) {
+    alert("Problème technique : " + error.message);
+  }
 });
 
 // Scroll smooth
